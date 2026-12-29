@@ -1,0 +1,117 @@
+body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;     /* hides faded edges */
+  background: url(icons/photo-1722182877533-7378b60bf1e8.avif) center / cover;
+  filter: blur(8px) brightness(0.3) contrast(0.95) saturate(0.8);
+  z-index: -1;
+}
+
+.library-title {
+    text-align: center;
+    width: 100%;
+    font-size: 50px;
+    color: #F4E9D8;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid black;
+    width: 225px;
+    height: 260px;
+    padding: 16px;
+    text-align: center;
+    background-color: #3B2416;
+    color: #FFFBE6;
+    overflow-y: auto;
+    border-left: 18px solid #24150B;
+    border-radius: 3px 10px 10px 3px;
+    box-shadow:
+        inset 4px 0 0 #C9A227,
+        4px 4px 0 #EDE3CC,
+        10px 10px 15px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card p {
+    margin: 10px 0;
+}
+
+.add-book-div {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.add-book-div button {
+    padding: 20px;
+    width: 300px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    background-color: #7B2D26;
+    color: #F4E9D8;
+}
+
+.card-title {
+    font-size: 18px;
+}
+
+#book-dialog {
+    margin: auto;
+    padding: 24px;
+    border: none;
+    border-radius: 12px;
+    width: 340px;
+}
+
+#book-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+#book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#book-form input {
+    padding: 10px;
+}
+
+#book-form label {
+  border: 1px solid gray;
+  border-radius: 4px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+#book-form button {
+    width: 100%;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.trash-icon,
+.read-icon {
+    width: 26px;
+    cursor: pointer;
+    filter: invert(0.5) sepia(0.3);
+}
